@@ -1,0 +1,528 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "دخل مرتفع ومتوسط",
+  "name": "337b4997a05c4bd5b694",
+  "options": {
+    "targetVisualNames": [
+      "697d894748fa013ff02a"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "11e95d5b1b8043668252",
+    "sections": {
+      "11e95d5b1b8043668252": {
+        "visualContainers": {
+          "031a5d46e3b44df685eb": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "18818c3b6d5a45c5a69b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2b2657a2e36001f39ef7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "98842d3533e94a7fac73": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0654aa6d94bce788bc9a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1b99e7f013964bcae2c1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Total GDP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Total GDP"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a39a65b7fd5c44ccb817": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7808c1295b317110f95c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1bc0e7aba6bdd61790bf",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg GDP per Capita"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ba42dcbf98b9f11169d8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Inflation Rate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5f96ecabca35c6f3419b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Unemployment Rate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "69f23b0cb8625fe722a5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "GDP Rank"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg GDP per Capita"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Inflation Rate"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Unemployment Rate"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "GDP Rank"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a5cacf6f2f4f4086a084": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "313346697aea3b0c3062",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e885756b59878cd69a4f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg GDP per Capita"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0042e704221443ca8a08",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Life Expectancy"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ee5584b1aeff57410cd3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Total Population"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  }
+                ],
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg GDP per Capita"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Avg Life Expectancy"
+                    }
+                  }
+                ],
+                "Size": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "Total Population"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ed76a94370e630c577b9": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "b8eaa04b2a47c9863fb7": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "697d894748fa013ff02a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "488f3cd859b2379c1693",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "GDP Category"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Countries",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "GDP Category"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'High'"
+                                          }
+                                        }
+                                      ],
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Middle'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Countries"
+                        }
+                      },
+                      "Property": "GDP Category"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

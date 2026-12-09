@@ -1,0 +1,383 @@
+table Countries
+	lineageTag: 19d1006f-0b58-4ebf-b395-90c485f1a9df
+
+	measure 'Total GDP' = SUM ( 'Countries'[GDP] )
+		formatString: #,##0
+		lineageTag: b5d3c063-5554-4fdc-ab9c-b1e80428a36a
+
+	measure 'Total Population' = SUM ( 'Countries'[Population] )
+		formatString: #,##0
+		lineageTag: 68e7450b-76d9-4802-8776-9d542e707db7
+
+	measure 'Avg GDP per Capita' = AVERAGE ( 'Countries'[GDP - per capita] )
+		formatString: #,##0
+		lineageTag: 5d77c38b-d105-4290-b569-811414e5f1be
+
+	measure 'Avg Life Expectancy' = AVERAGE ( 'Countries'[Life expectancy at birth(years)] )
+		formatString: 0.0
+		lineageTag: 617df86b-6096-4451-9a9c-c5a04158e95c
+
+	measure 'Avg Inflation Rate' = AVERAGE ( 'Countries'[Inflation rate (consumer prices)(%)] )
+		formatString: 0.0
+		lineageTag: 41b7202e-7755-403e-8d14-5cf41bac6019
+
+	measure 'Avg Unemployment Rate' = AVERAGE ( 'Countries'[Unemployment rate(%)] )
+		formatString: 0.0
+		lineageTag: 44ec85c8-fff4-4e76-8c4c-4e1b965f8385
+
+	measure 'Total Oil Production' = SUM ( 'Countries'[Oil - production(bbl/day)] )
+		formatString: #,##0
+		lineageTag: 4e9c855a-d2af-4e0e-95f5-652c8eaa8204
+
+	measure 'Total Exports' = SUM ( 'Countries'[Exports] )
+		formatString: #,##0
+		lineageTag: f97351f5-0d7f-447d-858a-0ef1df4373ad
+
+	measure 'Total Imports' = SUM ( 'Countries'[Imports] )
+		formatString: #,##0
+		lineageTag: 905e478a-8c05-44b6-848c-a9b798580f8c
+
+	measure 'Avg Infant Mortality' = AVERAGE ( 'Countries'[Infant mortality rate(deaths/1000 live births)] )
+		formatString: 0.0
+		lineageTag: bce3ad06-4382-4d23-b573-b8e24e0a654d
+
+	measure 'Avg Fertility Rate' = AVERAGE ( 'Countries'[Total fertility rate(children born/woman)] )
+		formatString: 0.00
+		lineageTag: 34c0dc64-d384-43f9-855f-ad83c6008ecd
+
+	measure 'Countries Count' = COUNTROWS ( 'Countries' )
+		formatString: 0
+		lineageTag: 9229d0cc-b7c4-4c2f-8b7b-faf5ed2b773b
+
+	measure 'GDP Rank' = RANKX ( ALL ( 'Countries'[Country] ), [Total GDP],, DESC, DENSE )
+		formatString: 0
+		lineageTag: c0f7daca-6c91-48dc-9e86-fc86ac9454b3
+
+	measure 'Population Share %' = DIVIDE ( [Total Population], CALCULATE ( [Total Population], ALL ( 'Countries' ) ) )
+		formatString: 0.0%
+		lineageTag: 58dbfb66-898c-49a1-99c9-b70b41f7da9a
+
+	measure 'Internet Users %' = DIVIDE ( SUM ( 'Countries'[Internet users] ), [Total Population] )
+		formatString: 0.0%
+		lineageTag: 8ae950aa-3e3e-4577-a5e5-f75885da142e
+
+	measure 'Electricity per Capita' = DIVIDE ( SUM ( 'Countries'[Electricity - consumption(kWh)] ), [Total Population] )
+		formatString: #,##0
+		lineageTag: 2c9e4db4-19a2-4390-a8af-eb88c1e9bb37
+
+	measure 'Dashboard Title' = "Country Dashboard - " & SELECTEDVALUE ( 'Countries'[Country], "All Countries" )
+		lineageTag: fb063eff-bdbe-41a4-92a4-be59db44ae6f
+
+	column 'Population (Millions)' = DIVIDE ( 'Countries'[Population], 1000000 )
+		dataType: double
+		formatString: 0.0
+		lineageTag: cac5be1f-d89e-409b-9670-55473915af4a
+		summarizeBy: none
+
+	column 'GDP (Billions USD)' = DIVIDE ( 'Countries'[GDP], 1000000000 )
+		dataType: double
+		formatString: 0.0
+		lineageTag: b032bca2-dd6f-4a44-8b26-8bc120876dbb
+		summarizeBy: none
+
+	column 'Internet Penetration %' = DIVIDE ( 'Countries'[Internet users], 'Countries'[Population] )
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dbfcac92-715b-43a3-9a79-c1fcdea24037
+		summarizeBy: none
+
+	column 'GDP Category' =
+			VAR g = 'Countries'[GDP - per capita]
+						RETURN SWITCH ( TRUE(), ISBLANK ( g ), "Unknown", g >= 30000, "High", g >= 10000, "Middle", "Low" )
+		dataType: string
+		lineageTag: 9004ed10-9228-41ae-898b-78d982a22042
+		summarizeBy: none
+
+	column Country
+		dataType: string
+		lineageTag: 83205ad1-9a99-4ac3-a1fe-37dbc2955544
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	column 'Area(sq km)'
+		dataType: double
+		lineageTag: e331fbe5-6cd1-44b7-8098-8d9a25abc316
+		summarizeBy: none
+		sourceColumn: Area(sq km)
+
+	column 'Birth rate(births/1000 population)'
+		dataType: double
+		lineageTag: 1d4502e5-be44-40d4-8a67-95402a864545
+		summarizeBy: none
+		sourceColumn: Birth rate(births/1000 population)
+
+	column 'Current account balance'
+		dataType: double
+		lineageTag: a86a4b43-8958-4dec-af5d-d701a4049620
+		summarizeBy: none
+		sourceColumn: Current account balance
+
+	column 'Death rate(deaths/1000 population)'
+		dataType: double
+		lineageTag: dba3f67d-2bcf-4a0d-9aff-666e9ea6bc63
+		summarizeBy: none
+		sourceColumn: Death rate(deaths/1000 population)
+
+	column 'Debt - external'
+		dataType: double
+		lineageTag: 2783e7c8-c82d-4b51-95b3-647c5b19f05e
+		summarizeBy: none
+		sourceColumn: Debt - external
+
+	column 'Electricity - consumption(kWh)'
+		dataType: double
+		lineageTag: 78df60fb-5c4a-4ce9-a149-3430e3f728e3
+		summarizeBy: none
+		sourceColumn: Electricity - consumption(kWh)
+
+	column 'Electricity - production(kWh)'
+		dataType: double
+		lineageTag: ceadd010-f2fc-4e53-bc5f-8ab593404302
+		summarizeBy: none
+		sourceColumn: Electricity - production(kWh)
+
+	column Exports
+		dataType: double
+		lineageTag: 10d2a6c0-addd-4b98-b15f-66f94f61cea2
+		summarizeBy: none
+		sourceColumn: Exports
+
+	column GDP
+		dataType: double
+		lineageTag: ee9b4e1b-74b6-4ce9-8fc3-8836dce47419
+		summarizeBy: none
+		sourceColumn: GDP
+
+	column 'GDP - per capita'
+		dataType: double
+		lineageTag: f01ac7bf-793d-4349-bfaa-cceae364610e
+		summarizeBy: none
+		sourceColumn: GDP - per capita
+
+	column 'GDP - real growth rate(%)'
+		dataType: double
+		lineageTag: 761d549e-0735-41bf-8379-edee391ca18f
+		summarizeBy: none
+		sourceColumn: GDP - real growth rate(%)
+
+	column 'HIV/AIDS - adult prevalence rate(%)'
+		dataType: double
+		lineageTag: 71ed5ed7-6660-44d5-898c-9b078e6216a6
+		summarizeBy: none
+		sourceColumn: HIV/AIDS - adult prevalence rate(%)
+
+	column 'HIV/AIDS - deaths'
+		dataType: double
+		lineageTag: b70086da-10c3-4baa-a526-f377bff1d19a
+		summarizeBy: none
+		sourceColumn: HIV/AIDS - deaths
+
+	column 'HIV/AIDS - people living with HIV/AIDS'
+		dataType: double
+		lineageTag: fd97ea23-f31e-4817-8269-8eb11421c389
+		summarizeBy: none
+		sourceColumn: HIV/AIDS - people living with HIV/AIDS
+
+	column Highways(km)
+		dataType: double
+		lineageTag: a5a5dc32-51e8-4df9-8953-870875091ced
+		summarizeBy: none
+		sourceColumn: Highways(km)
+
+	column Imports
+		dataType: double
+		lineageTag: e00b82b2-6f8b-4164-b0ec-bb87074794ec
+		summarizeBy: none
+		sourceColumn: Imports
+
+	column 'Industrial production growth rate(%)'
+		dataType: double
+		lineageTag: cdf90574-b7a4-4d3d-8faf-fb6c0314db63
+		summarizeBy: none
+		sourceColumn: Industrial production growth rate(%)
+
+	column 'Infant mortality rate(deaths/1000 live births)'
+		dataType: double
+		lineageTag: b0a21e43-75e6-4d65-beef-fe0ce23e7ddb
+		summarizeBy: none
+		sourceColumn: Infant mortality rate(deaths/1000 live births)
+
+	column 'Inflation rate (consumer prices)(%)'
+		dataType: double
+		lineageTag: 8dd05396-c04a-4d40-8af7-156016efdde6
+		summarizeBy: none
+		sourceColumn: Inflation rate (consumer prices)(%)
+
+	column 'Internet hosts'
+		dataType: double
+		lineageTag: 821a6905-5d13-492f-aa0b-3acdd6657e4e
+		summarizeBy: none
+		sourceColumn: Internet hosts
+
+	column 'Internet users'
+		dataType: double
+		lineageTag: 0f4c0ab3-ad8a-4aa6-b4c5-4ae0a2755dce
+		summarizeBy: none
+		sourceColumn: Internet users
+
+	column 'Investment (gross fixed)(% of GDP)'
+		dataType: double
+		lineageTag: dc267c4d-8479-420b-aa94-34a3d6aa12d6
+		summarizeBy: none
+		sourceColumn: Investment (gross fixed)(% of GDP)
+
+	column 'Labor force'
+		dataType: double
+		lineageTag: 6a3649ff-a092-4bf3-a604-999b129ddf4e
+		summarizeBy: none
+		sourceColumn: Labor force
+
+	column 'Life expectancy at birth(years)'
+		dataType: double
+		lineageTag: 5afff408-c347-4b42-a3e0-919d88302bd8
+		summarizeBy: none
+		sourceColumn: Life expectancy at birth(years)
+
+	column 'Military expenditures - dollar figure'
+		dataType: double
+		lineageTag: 2de2b819-f7c8-4df3-8e73-22dc29d40954
+		summarizeBy: none
+		sourceColumn: Military expenditures - dollar figure
+
+	column 'Military expenditures - percent of GDP(%)'
+		dataType: double
+		lineageTag: 326c279b-82de-491b-b199-c3ece926825b
+		summarizeBy: none
+		sourceColumn: Military expenditures - percent of GDP(%)
+
+	column 'Natural gas - consumption(cu m)'
+		dataType: double
+		lineageTag: 95509196-894b-4883-bd38-2d8ac726acbc
+		summarizeBy: none
+		sourceColumn: Natural gas - consumption(cu m)
+
+	column 'Natural gas - exports(cu m)'
+		dataType: double
+		lineageTag: f20ec13d-e6a7-4bb9-b382-ecd09c2c47d5
+		summarizeBy: none
+		sourceColumn: Natural gas - exports(cu m)
+
+	column 'Natural gas - imports(cu m)'
+		dataType: double
+		lineageTag: 59fa1664-061c-4029-9262-36887eb899ce
+		summarizeBy: none
+		sourceColumn: Natural gas - imports(cu m)
+
+	column 'Natural gas - production(cu m)'
+		dataType: double
+		lineageTag: b54cecc2-8347-48ed-9409-3fb437ea27e3
+		summarizeBy: none
+		sourceColumn: Natural gas - production(cu m)
+
+	column 'Natural gas - proved reserves(cu m)'
+		dataType: double
+		lineageTag: 955281a8-0585-4d95-babf-906f67dc0db3
+		summarizeBy: none
+		sourceColumn: Natural gas - proved reserves(cu m)
+
+	column 'Oil - consumption(bbl/day)'
+		dataType: double
+		lineageTag: f40de0b9-2b0b-4abe-ab0b-27c5155e9cfe
+		summarizeBy: none
+		sourceColumn: Oil - consumption(bbl/day)
+
+	column 'Oil - exports(bbl/day)'
+		dataType: double
+		lineageTag: 06834f1b-cb61-4486-985d-8f0e7ba03029
+		summarizeBy: none
+		sourceColumn: Oil - exports(bbl/day)
+
+	column 'Oil - imports(bbl/day)'
+		dataType: double
+		lineageTag: ef12f905-edc4-47ff-bfe2-011819754895
+		summarizeBy: none
+		sourceColumn: Oil - imports(bbl/day)
+
+	column 'Oil - production(bbl/day)'
+		dataType: double
+		lineageTag: 9e661293-ada2-4773-b793-9ab2f3ed05c4
+		summarizeBy: none
+		sourceColumn: Oil - production(bbl/day)
+
+	column 'Oil - proved reserves(bbl)'
+		dataType: double
+		lineageTag: 8397e047-594d-41ee-ab78-51162ec165df
+		summarizeBy: none
+		sourceColumn: Oil - proved reserves(bbl)
+
+	column Population
+		dataType: double
+		lineageTag: c52a6cfc-b5f9-4431-96cc-6018f518bc54
+		summarizeBy: none
+		sourceColumn: Population
+
+	column 'Public debt(% of GDP)'
+		dataType: double
+		lineageTag: b907e819-02b4-468e-a64c-b0dd2ddd531e
+		summarizeBy: none
+		sourceColumn: Public debt(% of GDP)
+
+	column Railways(km)
+		dataType: double
+		lineageTag: 9af115c4-3e12-45f4-9cd8-1ace1af4ac12
+		summarizeBy: none
+		sourceColumn: Railways(km)
+
+	column 'Reserves of foreign exchange & gold'
+		dataType: double
+		lineageTag: 4bf315da-953a-4c90-b796-8ff849672660
+		summarizeBy: none
+		sourceColumn: Reserves of foreign exchange & gold
+
+	column 'Telephones - main lines in use'
+		dataType: double
+		lineageTag: c1be5baa-2f13-4863-be18-a153c1368682
+		summarizeBy: none
+		sourceColumn: Telephones - main lines in use
+
+	column 'Telephones - mobile cellular'
+		dataType: double
+		lineageTag: 4fa46b18-4945-48f0-98c5-ba5cea9a8063
+		summarizeBy: none
+		sourceColumn: Telephones - mobile cellular
+
+	column 'Total fertility rate(children born/woman)'
+		dataType: double
+		lineageTag: 8590c4a0-296a-4d79-b829-02cdc34676db
+		summarizeBy: none
+		sourceColumn: Total fertility rate(children born/woman)
+
+	column 'Unemployment rate(%)'
+		dataType: double
+		lineageTag: 3a47be48-87d4-4aae-968f-a2c24bec4d6a
+		summarizeBy: none
+		sourceColumn: Unemployment rate(%)
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvPath), [Delimiter = ";", Encoding = 1252, QuoteStyle = QuoteStyle.None]),
+				    PromoteHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    RemoveTypeRow = Table.Skip(PromoteHeaders, 1),
+				    TrimCountry = Table.TransformColumns(RemoveTypeRow, {"Country", Text.Trim, type text}),
+				    NumericCols = List.Difference(Table.ColumnNames(TrimCountry), {"Country"}),
+				    BlanksToNull = Table.TransformColumns(TrimCountry, List.Transform(NumericCols, (c) => {c, (v) => if v = null or Text.Trim(v) = "" then null else v, type text})),
+				    SetTypes = Table.TransformColumnTypes(BlanksToNull, List.Transform(NumericCols, (c) => {c, type number}), "en-US"),
+				    RemoveErrors = Table.ReplaceErrorValues(SetTypes, List.Transform(NumericCols, (c) => {c, null}))
+				in
+				    RemoveErrors
+
+	annotation PBI_ResultType = Table
+

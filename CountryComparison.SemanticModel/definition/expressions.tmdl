@@ -1,0 +1,5 @@
+expression CsvPath = "D:\Downloads\Country Data Comparison.csv" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 1e6152bb-4ff0-46ba-90f6-4dcf669edd9e
+
+	annotation PBI_ResultType = Text
+
